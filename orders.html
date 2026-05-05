@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>EN Market | Тапсырыстар тарихы</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Осы бетке арналған арнайы стильдер */
+        .history-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .back-nav {
+            margin-bottom: 30px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #2b7cff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            background: rgba(43, 124, 255, 0.1);
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(43, 124, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .orders-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0;
+            width: 4px; height: 100%;
+            background: #2b7cff;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 10px;
+        }
+
+        .order-date { color: #888; font-size: 13px; }
+        .order-id { font-family: monospace; color: #2b7cff; }
+
+        .order-body {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .order-price {
+            color: #ffd700; /* Алтын түс монета үшін */
+            font-weight: 800;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 100px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body class="bg-main">
+    <div class="history-page">
+        <nav class="back-nav">
+            <a href="shop.html" class="btn-back">
+                ← Дүкенге қайту
+            </a>
+        </nav>
+
+        <h1>📦 Тапсырыс тарихы</h1>
+        <p style="color: #666; margin-bottom: 40px;">Барлық сәтті орындалған сатып алуларыңыз</p>
+
+        <div id="ordersContainer" class="orders-grid">
+            </div>
+    </div>
+
+    <script>
+        function loadOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const container = document.getElementById('ordersContainer');
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 50px; margin-bottom: 20px;">Empty</div>
+                        <p>Әзірге ештеңе сатып алмадыңыз.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Тізімді кері ретпен (соңғысы бірінші) шығару
+            container.innerHTML = orders.reverse().map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-date">📅 ${order.date}</span>
+                        <span class="order-id">#${Math.floor(Math.random() * 100000)}</span>
+                    </div>
+                    <div class="order-body">
+                        ${order.name}
+                    </div>
+                    <div class="order-footer">
+                        <span>Статус: <span style="color: #4caf50;">Орындалды</span></span>
+                        <span class="order-price">${order.price} 🪙</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = loadOrders;
+    </script>
+</body>
+</html>

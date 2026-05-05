@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <title>EN Market — Корзина</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .cart-container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+    .cart-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+    .glass-card { 
+      background: rgba(255, 255, 255, 0.03); 
+      backdrop-filter: blur(15px); 
+      border: 1px solid rgba(255, 255, 255, 0.08); 
+      border-radius: 24px; 
+      padding: 30px; 
+    }
+    .cart-item { 
+      display: flex; justify-content: space-between; align-items: center; 
+      padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); 
+    }
+    .item-info b { font-size: 18px; color: #fff; }
+    .item-price { color: #2b7cff; font-weight: bold; }
+    .total-price { font-size: 28px; color: #ffd700; font-weight: 800; }
+    .checkout-btn { 
+      background: linear-gradient(135deg, #2b7cff, #1e5bbd); 
+      color: white; border: none; padding: 18px; width: 100%; 
+      border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 16px;
+      transition: 0.3s; margin-top: 20px;
+    }
+    .checkout-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(43,124,255,0.3); }
+    .delete-btn { color: #ff4d4d; background: none; border: none; cursor: pointer; font-size: 20px; }
+  </style>
+</head>
+<body class="bg-main">
+  <div class="cart-container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <h1 style="font-size: 32px;">🛒 Себет</h1>
+        <a href="shop.html" style="color: #888; text-decoration: none;">← Дүкенге қайту</a>
+    </div>
+
+    <div class="cart-grid">
+      <div class="glass-card">
+        <div id="cartList"></div>
+      </div>
+
+      <div class="glass-card" style="height: fit-content;">
+        <h2 style="margin-top:0;">Есеп</h2>
+        <div style="margin: 20px 0;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <span class="muted">Заттар саны:</span>
+                <span id="itemCount">0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <span class="muted">Скидка:</span>
+                <span style="color:#4caf50;">-<span id="discountVal">0</span>%</span>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #333;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+                <span>Барлығы:</span>
+                <span class="total-price" id="totalPrice">0 ₸</span>
+            </div>
+        </div>
+        <button class="checkout-btn" onclick="confirmPurchase()">CHECKOUT — РАСТАУ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const list = document.getElementById('cartList');
+        const discount = parseInt(localStorage.getItem('discount')) || 0;
+        let sum = 0;
+
+        if(cart.length === 0) {
+            list.innerHTML = `<div style="text-align:center; padding:50px;"><p class="muted">Себет әзірге бос...</p></div>`;
+            return;
+        }
+
+        list.innerHTML = cart.map((item, i) => {
+            sum += item.price;
+            return `
+                <div class="cart-item">
+                    <div class="item-info">
+                        <b>${item.name}</b><br>
+                        <span class="muted">Тауар коды: #00${i+1}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:20px;">
+                        <span class="item-price">${item.price.toLocaleString()} ₸</span>
+                        <button class="delete-btn" onclick="removeItem(${i})">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        let final = sum - (sum * (discount / 100));
+        document.getElementById('totalPrice').innerText = Math.floor(final).toLocaleString() + " ₸";
+        document.getElementById('itemCount').innerText = cart.length;
+        document.getElementById('discountVal').innerText = discount;
+    }
+
+    function removeItem(i) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.splice(i, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    function confirmPurchase() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        if(cart.length === 0) return;
+
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        cart.forEach(item => {
+            orders.push({ name: item.name, price: item.price, date: new Date().toLocaleString() });
+        });
+
+        localStorage.setItem('orders', JSON.stringify(orders));
+        localStorage.removeItem('cart');
+        alert("Тапсырыс сәтті орындалды! Тарихтан көре аласыз.");
+        window.location.href = 'orders.html';
+    }
+
+    window.onload = renderCart;
+  </script>
+</body>
+</html>

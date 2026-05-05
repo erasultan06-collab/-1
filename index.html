@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Кіру</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="mark bigmark">EN</div>
+        <div>
+          <div class="auth-title">EN Market</div>
+          <div class="muted">Shop + Games • localStorage • show project</div>
+        </div>
+      </div>
+
+      <div class="card watermark auth-card">
+        <h1>Авторизация</h1>
+        <p class="muted">Сайтқа кіру үшін логин мен пароль енгіз.</p>
+
+        <label class="label">Логин (кемі 8 символ)</label>
+        <input class="input" id="loginUsername" placeholder="мысалы: erdaulet2026" />
+
+        <label class="label">Пароль (кемі 8, 1-ші әріп — ағылшынша)</label>
+        <div class="pass-row">
+          <input class="input" id="loginPassword" type="password" placeholder="Password..." />
+          <button class="btn ghost" id="toggleLoginPass" type="button">👁</button>
+        </div>
+
+        <div class="note tiny" id="loginRules">
+          Ереже: логин ≥ 8. Пароль ≥ 8 және 1-ші символ A–Z/a–z.
+        </div>
+
+        <div class="row">
+          <button class="btn" id="loginBtn" type="button">Кіру</button>
+          <a class="btn secondary" href="register.html">Тіркелу →</a>
+        </div>
+
+        <div class="auth-msg" id="loginMsg"></div>
+      </div>
+
+      <div class="badge auth-badge">Ердәулет Низамадин</div>
+    </div>
+
+    <div class="auth-right card">
+      <h2>Не болады?</h2>
+      <ul class="list">
+        <li>Тіркелесің → аккаунт localStorage-та сақталады</li>
+        <li>Кіресің → home.html (сенің сайт) ашылады</li>
+        <li>Кірмеген адам сайт беттерін аша алмайды</li>
+      </ul>
+      <div class="note">
+        <b>Tip:</b> Егер ұмытсаң — Register беттен жаңа пароль таңда.
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

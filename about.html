@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">About</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="index.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a class="active" href="about.html">ℹ️ About</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <div class="muted tiny">Satbayev University</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>ℹ️ Жоба туралы</h1>
+      <p class="muted">
+        Бұл шоу жоба HTML/CSS/JS арқылы жасалды: sidebar-меню, магазин, корзина есеп, ойындар, және localStorage память.
+      </p>
+    </header>
+
+    <section class="grid2">
+      <div class="card watermark">
+        <h2>Негізгі мүмкіндіктер</h2>
+        <ul class="list">
+          <li>Магазин: іздеу/категория/сортировка</li>
+          <li>Корзина: тізім, саны, сумма, скидка</li>
+          <li>Theme + Accent + Background (сақталады)</li>
+          <li>Ойын: Coin Click + Snake</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Қорғағанда айтатын сөйлем</h2>
+        <div class="note">
+          “Жоба көпбеттік, навигация sidebar арқылы жасалды. Магазинде тауарлар карточка түрінде,
+          корзинада есеп автоматты, деректер localStorage-та сақталады. Ойындар интерактив береді.”
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>EN Market | Менің Профилім</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            display: flex;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+        .avatar-section {
+            text-align: center;
+            flex: 1;
+        }
+        .avatar-preview {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background: #222;
+        }
+        .info-section {
+            flex: 2;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #888;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 10px;
+            outline: none;
+        }
+        .form-group input:focus { border-color: var(--accent); }
+        .save-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-main">
+    <main class="content">
+        <h1>👤 Жеке кабинет</h1>
+        
+        <div class="profile-container">
+            <div class="avatar-section">
+                <img id="profileImg" src="default-avatar.png" alt="Avatar" class="avatar-preview">
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                <button class="btn-ghost" onclick="document.getElementById('avatarInput').click()">Фотоны өзгерту</button>
+            </div>
+
+            <div class="info-section">
+                <div class="form-group">
+                    <label>Толық аты-жөніңіз</label>
+                    <input type="text" id="pName" placeholder="Мысалы: Ердаулет">
+                </div>
+                <div class="form-group">
+                    <label>Туған күніңіз</label>
+                    <input type="date" id="pBirth">
+                </div>
+                <div class="form-group">
+                    <label>Оқу орны / Жұмыс орны</label>
+                    <input type="text" id="pStudy" placeholder="Мысалы: IITU немесе ҚазҰУ">
+                </div>
+                <div class="form-group">
+                    <label>Мамандығы</label>
+                    <input type="text" id="pMajor" placeholder="Мысалы: IT Specialist">
+                </div>
+                <button class="save-btn" onclick="saveFullProfile()">Мәліметтерді жаңарту</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Бет жүктелгенде деректерді шығару
+        document.addEventListener('DOMContentLoaded', () => {
+            if(localStorage.getItem('userName')) document.getElementById('pName').value = localStorage.getItem('userName');
+            if(localStorage.getItem('userBirth')) document.getElementById('pBirth').value = localStorage.getItem('userBirth');
+            if(localStorage.getItem('userStudy')) document.getElementById('pStudy').value = localStorage.getItem('userStudy');
+            if(localStorage.getItem('userMajor')) document.getElementById('pMajor').value = localStorage.getItem('userMajor');
+            if(localStorage.getItem('userAvatar')) document.getElementById('profileImg').src = localStorage.getItem('userAvatar');
+        });
+
+        // Аватарды таңдағанда бірден көрсету
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                document.getElementById('profileImg').src = reader.result;
+                localStorage.setItem('userAvatar', reader.result); // Фотоны LocalStorage-қа сақтау
+            }
+            reader.readAsDataURL(e.target.files[0]);
+        });
+
+        function saveFullProfile() {
+            localStorage.setItem('userName', document.getElementById('pName').value);
+            localStorage.setItem('userBirth', document.getElementById('pBirth').value);
+            localStorage.setItem('userStudy', document.getElementById('pStudy').value);
+            localStorage.setItem('userMajor', document.getElementById('pMajor').value);
+            alert("Профиль сәтті жаңартылды!");
+        }
+    </script>
+</body>
+</html>

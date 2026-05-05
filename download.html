@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Download</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">Lab 3 • Download</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="home.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="practice3.html">🧪 Практика 3</a>
+        <a href="orders.html" class="nav-link">📦 Тапсырыстар</a>
+        
+
+        <div class="sb-sep"></div>
+        <a class="active" href="download.html">⬇️ Download</a>
+        <a href="quiz.html">🧠 Quiz</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <button class="btn ghost small" id="logoutBtn" type="button">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>⬇️ Файл жүктеу (Checkbox арқылы)</h1>
+      <p class="muted">
+        3+ файлды таңда да “Жүктеу” бас. Бірнешеуін таңдасаң — бір-бірден жүктейді.
+      </p>
+    </header>
+
+    <section class="card">
+      <form id="dlForm" class="dl-form">
+        <div class="dl-grid">
+          <label class="dl-item">
+            <input type="checkbox" name="file" value="https://upload.wikimedia.org/wikipedia/commons/3/3f/Fronalpstock_big.jpg" />
+            <span class="dl-title">Фото (JPG) — Nature</span>
+            <span class="muted tiny">Wikipedia • 1 сурет</span>
+          </label>
+
+          <label class="dl-item">
+            <input type="checkbox" name="file" value="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" />
+            <span class="dl-title">PDF — Dummy</span>
+            <span class="muted tiny">W3C • pdf файл</span>
+          </label>
+
+          <label class="dl-item">
+            <input type="checkbox" name="file" value="https://upload.wikimedia.org/wikipedia/commons/8/84/Example.svg" />
+            <span class="dl-title">SVG — Example</span>
+            <span class="muted tiny">Wikipedia • svg файл</span>
+          </label>
+
+          <label class="dl-item">
+            <input type="checkbox" name="file" value="https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4" />
+            <span class="dl-title">Видео (MP4) — Sample</span>
+            <span class="muted tiny">learningcontainer • mp4</span>
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn" type="submit">Жүктеу</button>
+          <button class="btn ghost" id="dlClear" type="button">Таңдауды тазалау</button>
+          <div class="pill">Таңдалды: <span id="dlCount">0</span></div>
+        </div>
+
+        <div class="note" id="dlMsg">Файл таңда да кнопканы бас.</div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="lab3.js"></script>
+</body>
+</html>

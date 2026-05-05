@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Coin Click</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">Coin Click</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="index.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a class="active" href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="orders.html" class="nav-link">📦 Тапсырыстар</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+
+      <div class="sb-stats">
+        <div class="stat">
+          <div class="muted">Монета</div>
+          <div class="big"><span id="coins">0</span>🪙</div>
+        </div>
+        <div class="stat">
+          <div class="muted">Скидка</div>
+          <div class="big"><span id="discount">0</span>%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <div class="muted tiny">Әр 10 монета = +1% скидка</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>🎯 Coin Click — 30 секунд</h1>
+      <p class="muted">Start бас → монетаны тез бас. Монета → скидка өседі (max 25%).</p>
+    </header>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="gstats">
+          <div class="gbox">
+            <div class="muted">Уақыт</div>
+            <div class="big"><span id="time">30</span>s</div>
+          </div>
+          <div class="gbox">
+            <div class="muted">Раунд</div>
+            <div class="big"><span id="round">0</span>🪙</div>
+          </div>
+          <div class="gbox">
+            <div class="muted">Барлығы</div>
+            <div class="big"><span id="coins2">0</span>🪙</div>
+          </div>
+          <div class="gbox">
+            <div class="muted">Скидка</div>
+            <div class="big"><span id="discount2">0</span>%</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="startGame">Бастау</button>
+          <button class="btn ghost" id="resetCoins">Нөлдеу</button>
+          <a class="btn secondary" href="cart.html">Корзина →</a>
+        </div>
+
+        <div class="note" id="gameMsg">Start бассаң болады.</div>
+      </div>
+
+      <div class="card center">
+        <button class="coin" id="coin" disabled>🪙</button>
+        <div class="muted tiny">Кнопканы басып үлгер 😄</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

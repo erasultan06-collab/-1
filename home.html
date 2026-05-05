@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Басты</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">Shop + Games</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a class="active" href="home.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="download.html">⬇️ Download</a>
+        <a href="quiz.html">🧠 Quiz</a>
+        <a href="chat.html">🤖 ChatBot</a>
+        <a href="practice3.html">🧪 Практика 3</a>
+        <a href="profile.html">Профиль</a>
+        <a href="orders.html" class="nav-link">📦 Тапсырыстар</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle" title="Dark/Light">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+
+      <div class="sb-stats">
+        <div class="stat">
+          <div class="muted">Монета</div>
+          <div class="big"><span id="coins">0</span>🪙</div>
+        </div>
+        <div class="stat">
+          <div class="muted">Скидка</div>
+          <div class="big"><span id="discount">0</span>%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <div class="muted tiny">localStorage • Theme • Cart • Games</div>
+      <button class="btn ghost small" id="logoutBtn" type="button">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>Шоу проект: Магазин + Ойындар</h1>
+      <p class="muted">
+        Бұл жерде корзина бағаны есептейді, тауарлар “фото”-мен, фон/түстер ауысады, ойыннан скидка жиналады.
+      </p>
+    </header>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>🛍️ Магазин</h2>
+        <p class="muted">Іздеу, категория, сортировка, карточка, “қосу/алу”, корзина есеп.</p>
+        <a class="btn" href="shop.html">Магазинға өту →</a>
+      </div>
+
+      <div class="card">
+        <h2>🎮 Ойындар</h2>
+        <p class="muted">Coin Click → монета → скидка. Snake → score сақталады.</p>
+        <div class="row">
+          <a class="btn ghost" href="game.html">Coin Click</a>
+          <a class="btn secondary" href="snake.html">Snake</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card watermark" style="margin-top:14px;">
+      <h2>Негізгі фишкалар</h2>
+      <ul class="list">
+        <li><b>Sidebar-меню</b> — сол жақта, UX жақсы.</li>
+        <li><b>Корзина бөлек бет</b> — тауарлар, саны, жалпы сумма, скидкадан кейінгі сумма.</li>
+        <li><b>Фото орнына SVG</b> — әр тауарға мини-картинка (жүктемесіз).</li>
+        <li><b>Фон/түстер</b> ауысады, бәрі memory-де сақталады.</li>
+        <li><b>Lab 3:</b> Download + Quiz қосылды (checkbox + radio).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

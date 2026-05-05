@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Тіркелу</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="mark bigmark">EN</div>
+        <div>
+          <div class="auth-title">EN Market</div>
+          <div class="muted">Registration • password suggestions</div>
+        </div>
+      </div>
+
+      <div class="card watermark auth-card">
+        <h1>Регистрация</h1>
+        <p class="muted">Жаңа аккаунт аш. Ереже төменде.</p>
+
+        <label class="label">Логин (кемі 8 символ)</label>
+        <input class="input" id="regUsername" placeholder="мысалы: erdaulet_nzmd" />
+
+        <label class="label">Пароль (кемі 8, 1-ші әріп — ағылшынша)</label>
+        <div class="pass-row">
+          <input class="input" id="regPassword" type="password" placeholder="Password..." />
+          <button class="btn ghost" id="toggleRegPass" type="button">👁</button>
+        </div>
+
+        <label class="label">Парольді растау</label>
+        <input class="input" id="regPassword2" type="password" placeholder="Қайта енгіз..." />
+
+        <div class="note tiny">
+          <b>Ереже:</b> логин ≥ 8. пароль ≥ 8 және 1-ші символ A–Z/a–z.
+        </div>
+
+        <div class="suggest">
+          <div class="suggest-top">
+            <b>Пароль ұсыныстары</b>
+            <button class="btn ghost small" id="regenPass" type="button">Жаңарту</button>
+          </div>
+          <div class="suggest-list" id="passSuggestions"></div>
+          <div class="muted tiny">Ұсынысты бассаң — пароль өрісіне түседі (сосын өзің өзгерте аласың).</div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="regBtn" type="button">Тіркелу</button>
+          <a class="btn ghost" href="index.html">← Кіруге қайту</a>
+        </div>
+
+        <div class="auth-msg" id="regMsg"></div>
+      </div>
+
+      <div class="badge auth-badge">Ердәулет Низамадин</div>
+    </div>
+
+    <div class="auth-right card">
+      <h2>Ескерту</h2>
+      <p class="muted">
+        Бұл demo: аккаунттар localStorage-та тұрады. Нағыз сервер жоқ.
+      </p>
+      <div class="note">
+        Тіркелген соң автомат home.html бетіне өтеді ✅
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

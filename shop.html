@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Premium Shop</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Магазинге арналған арнайы стильдер */
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+        padding: 20px 0;
+    }
+
+    .product-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        border-color: #2b7cff;
+        box-shadow: 0 10px 30px rgba(43, 124, 255, 0.2);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .product-emoji {
+        font-size: 60px;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .product-card h3 {
+        font-size: 20px;
+        margin: 10px 0;
+        color: #fff;
+    }
+
+    .price {
+        color: #ffd700;
+        font-size: 22px;
+        font-weight: 800;
+        margin: 10px 0;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-add {
+        width: 100%;
+        background: linear-gradient(135deg, #2b7cff, #1a56b3);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-add:hover {
+        filter: brightness(1.2);
+        box-shadow: 0 5px 15px rgba(43, 124, 255, 0.4);
+    }
+
+    .badge-cat {
+        font-size: 10px;
+        text-transform: uppercase;
+        background: rgba(255,255,255,0.1);
+        padding: 4px 10px;
+        border-radius: 20px;
+        color: #aaa;
+    }
+  </style>
+</head>
+<body class="bg-grid">
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">Магазин</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="index.html">🏠 Басты</a>
+        <a class="active" href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <div class="sb-sep"></div>
+        <a href="profile.html">👤 Профиль</a>
+        <a href="orders.html" class="nav-link">📦 Тапсырыстар</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <div class="sb-stats">
+        <div class="stat">
+          <div class="muted">Баланс</div>
+          <div class="big"><span id="coinsDisplay">0</span>🪙</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>🛍️ Premium Market</h1>
+        <p class="muted">Сапалы тауарлар тек бізде.</p>
+      </div>
+      <div class="tools">
+        <input class="input" id="searchInput" placeholder="Іздеу..." oninput="renderProducts()" />
+        <select class="input" id="categorySelect" onchange="renderProducts()">
+          <option value="all">Барлығы</option>
+          <option value="gadgets">Гаджеттер</option>
+          <option value="pc">PC Бөлшектер</option>
+          <option value="gaming">Ойын үшін</option>
+        </select>
+        <a class="btn secondary" href="cart.html">Корзина →</a>
+      </div>
+    </header>
+
+    <section id="products" class="products">
+      </section>
+  </main>
+
+  <script>
+    // 1. КЕҢЕЙТІЛГЕН ТАУАРЛАР ТІЗІМІ (12 ТАУАР)
+    const productData = [
+        { id: 1, name: "AirPods Pro 2", price: 125000, category: "gadgets", img: "🎧" },
+        { id: 2, name: "Gaming Mouse RGB", price: 32000, category: "gaming", img: "🖱️" },
+        { id: 3, name: "Mechanical Keyboard", price: 65000, category: "pc", img: "⌨️" },
+        { id: 4, name: "iPhone 15 Pro", price: 680000, category: "gadgets", img: "📱" },
+        { id: 5, name: "RTX 4090", price: 950000, category: "pc", img: "🔌" },
+        { id: 6, name: "Gaming Monitor", price: 180000, category: "gaming", img: "🖥️" },
+        { id: 7, name: "PlayStation 5", price: 290000, category: "gaming", img: "🎮" },
+        { id: 8, name: "MacBook Pro M3", price: 1200000, category: "pc", img: "💻" },
+        { id: 9, name: "Apple Watch 9", price: 210000, category: "gadgets", img: "⌚" },
+        { id: 10, name: "DualSense Edge", price: 110000, category: "gaming", img: "🕹️" },
+        { id: 11, name: "SSD Samsung 2TB", price: 85000, category: "pc", img: "💾" },
+        { id: 12, name: "JBL Boombox 3", price: 230000, category: "gadgets", img: "🔊" }
+    ];
+
+    // 2. ТАУАРЛАРДЫ РЕНДЕРЛЕУ
+    function renderProducts() {
+        const container = document.getElementById('products');
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const category = document.getElementById('categorySelect').value;
+
+        const filtered = productData.filter(p => {
+            const matchesSearch = p.name.toLowerCase().includes(search);
+            const matchesCategory = category === 'all' || p.category === category;
+            return matchesSearch && matchesCategory;
+        });
+
+        container.innerHTML = filtered.map(p => `
+            <div class="card product-card">
+                <span class="badge-cat">${p.category}</span>
+                <span class="product-emoji">${p.img}</span>
+                <h3>${p.name}</h3>
+                <p class="price">${p.price.toLocaleString()} ₸</p>
+                <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">Себетке қосу</button>
+            </div>
+        `).join('');
+
+        document.getElementById('coinsDisplay').innerText = localStorage.getItem('coins') || 0;
+        updateCartCount();
+    }
+
+    // 3. СЕБЕТКЕ ҚОСУ
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cart.push({ name: name, price: price });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        updateCartCount();
+        
+        // Әдемі хабарлама (Toast орнына)
+        const btn = event.target;
+        const originalText = btn.innerText;
+        btn.innerText = "Қосылды ✅";
+        btn.style.background = "#4caf50";
+        
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.background = "";
+        }, 1500);
+    }
+
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cartCount').innerText = cart.length;
+    }
+
+    window.onload = renderProducts;
+  </script>
+</body>
+</html>

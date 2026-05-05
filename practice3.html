@@ -1,0 +1,137 @@
+    <!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — Практика 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">Практика 3 • UI metrics</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="home.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a href="about.html">ℹ️ About</a>
+
+        <div class="sb-sep"></div>
+        <a href="download.html">⬇️ Download</a>
+        <a href="quiz.html">🧠 Quiz</a>
+        <a class="active" href="practice3.html">🧪 Практика 3</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+
+      <div class="note tiny">
+        Бұл бет практика 3 үшін: уақыт/қате/success есептейді және JSON export жасайды.
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <button class="btn ghost small" id="logoutBtn" type="button">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>🧪 Практика 3 — Форма тесті + Метрика</h1>
+      <p class="muted">
+        Форма толтыр → Submit. Жүйе уақытты өлшейді, қателерді санайды, success пайызын шығарады.
+        Соңында JSON-ға шығарып жүктей аласың.
+      </p>
+    </header>
+
+    <section class="grid2">
+      <div class="card watermark">
+        <h2>1) Регистрация формасы (тест)</h2>
+
+        <div class="pill">Таймер: <span id="tSec">0</span>s</div>
+
+        <form id="p3Form">
+          <label class="label">Аты-жөні</label>
+          <input class="input" id="p3Name" placeholder="Ердәулет Низамадин" />
+
+          <label class="label">Email</label>
+          <input class="input" id="p3Email" placeholder="example@mail.com" />
+
+          <label class="label">Пароль (кемі 8, 1-ші әріп A–Z/a–z)</label>
+          <input class="input" id="p3Pass" type="password" placeholder="Password..." />
+
+          <div class="row">
+            <button class="btn" type="submit">✅ Тіркелу (Submit)</button>
+            <button class="btn ghost" id="p3Reset" type="button">🔁 Қайта бастау</button>
+          </div>
+
+          <div class="note" id="p3Msg">Нұсқау: толтыр да Submit бас.</div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>2) Метрика нәтижесі</h2>
+
+        <div class="totals" style="margin-top:10px;">
+          <div class="muted">Сессия саны:</div>
+          <div class="price"><span id="p3N">0</span></div>
+
+          <div class="muted">Орташа уақыт:</div>
+          <div class="price"><span id="p3Avg">0</span>s</div>
+
+          <div class="muted">Қате жиілігі:</div>
+          <div class="price"><span id="p3ErrRate">0</span>%</div>
+
+          <div class="muted">Сәттілік пайызы:</div>
+          <div class="price"><span id="p3Success">0</span>%</div>
+        </div>
+
+        <div class="row">
+          <button class="btn secondary" id="exportJson" type="button">⬇️ Export JSON</button>
+          <button class="btn ghost" id="clearData" type="button">🧹 Барлығын тазарту</button>
+        </div>
+
+        <div class="note tiny">
+          JSON ішінде: әр user-дің уақыты, errorCount, success, және жазған мәндері сақталады.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- сенің проектің -->
+  <script src="app.js"></script>
+  <!-- практика 3 -->
+  <script src="practice3.js"></script>
+</body>
+</html>

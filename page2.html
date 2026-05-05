@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Smart UI — Мәтіндік бет</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="student-badge">Ердәулет Низамадин</div>
+
+  <header class="header">
+    <div class="left">
+      <div class="logo">
+        <span class="mark">EN</span>
+        <span class="logo-text">Smart UI</span>
+      </div>
+      <div class="subtitle">Lab2 • F-pattern • Мәтіндік құрылым</div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">Басты бет</a>
+      <a class="active" href="page2.html">Мәтіндік бет</a>
+    </nav>
+
+    <div class="controls">
+      <button class="icon-btn" id="themeToggle" title="Тақырып ауыстыру">🌙/☀️</button>
+
+      <label class="select-wrap" title="Акцент түсі">
+        <span>🎨</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article">
+      <h1 class="focus" data-zone="F1">F-pattern: мәтінді қалай оқиды?</h1>
+
+      <p class="muted focus" data-zone="F2">
+        Бұл бет <b>F-pattern</b> логикасымен жасалды:
+        пайдаланушы алдымен <b>жоғарғы</b> жолды оқиды,
+        төменірек тағы бір жолға түседі, сосын <b>сол жақ бойымен</b> төмен скан жасайды.
+      </p>
+
+      <div class="row">
+        <button class="btn" id="highlightBtn">Назар аймақтарын көрсету</button>
+        <button class="btn ghost" id="saveBtn">На память сақтау</button>
+        <a class="btn secondary" href="index.html">← Басты бет</a>
+      </div>
+
+      <h2 class="focus" data-zone="F3">1) Негізгі ой — ең басында</h2>
+      <p>
+        Сондықтан бірінші экранда тақырып + қысқа түсіндірме тұр.
+        Бұл қолданушыға бірден ақпаратты “ұстап алуға” көмектеседі.
+      </p>
+
+      <h2 class="focus" data-zone="F4">2) Подтақырыптар скан жасауды жеңілдетеді</h2>
+      <p>
+        Адамдар көп жағдайда мәтінді толық оқымайды — керек жерін табу үшін жылдам шолып өтеді.
+        Сол үшін бөлімдер айқын бөлінген.
+      </p>
+
+      <h2 class="focus" data-zone="F5">3) Тізімдер мен жуан сөздер (Spotted эффект)</h2>
+      <ul>
+        <li><b>Жуан</b> сөздер көзге тез түседі</li>
+        <li><b>Маркер</b> — оқуды жеңілдетеді</li>
+        <li><b>Қысқа</b> сөйлем — түсінікті</li>
+      </ul>
+
+      <div class="note focus" data-zone="F6">
+        <b>Назар аймақтары:</b> тақырып, подтақырыптар, тізім басы — ең көп қаралатын жерлер.
+      </div>
+
+      <p class="muted">
+        Қорғауда айта сал: “Басты бет — Z-pattern, ал мәтіндік бет — F-pattern. 
+        Theme ауыстыру және localStorage арқылы память қосылды.”
+      </p>
+
+    </article>
+  </main>
+
+  <footer class="footer">
+    <small>EN Smart UI • Мәтіндік бет (F-pattern) • Theme + Memory + Highlight</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EN Market — ChatBot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-logo">
+        <div class="mark">EN</div>
+        <div>
+          <div class="sb-title">EN Market</div>
+          <div class="sb-sub">ChatBot • Практика 4</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="home.html">🏠 Басты</a>
+        <a href="shop.html">🛍️ Магазин</a>
+        <a href="cart.html">🛒 Корзина <span class="pill" id="cartCount">0</span></a>
+        <a href="game.html">🎯 Coin Click</a>
+        <a href="snake.html">🐍 Snake</a>
+        <a href="about.html">ℹ️ About</a>
+        <a href="download.html">⬇️ Download</a>
+        <a href="quiz.html">🧠 Quiz</a>
+        <a class="active" href="chat.html">🤖 ChatBot</a>
+      </nav>
+    </div>
+
+    <div class="sb-controls">
+      <button class="btn small" id="themeToggle">🌙/☀️ Тақырып</button>
+
+      <label class="field">
+        <span>🎨 Акцент</span>
+        <select id="accentSelect">
+          <option value="blue">Көк</option>
+          <option value="green">Жасыл</option>
+          <option value="purple">Күлгін</option>
+          <option value="orange">Қызғылт</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>🖼️ Фон</span>
+        <select id="bgSelect">
+          <option value="grad">Градиент</option>
+          <option value="dots">Нүкте</option>
+          <option value="grid">Тор</option>
+          <option value="plain">Қарапайым</option>
+        </select>
+      </label>
+
+      <div class="note tiny">
+        <b>Tip:</b> Төмендегі кнопкалар — дайын сұрақтар. <br/>
+        Лог localStorage-та JSON болып сақталады.
+      </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="badge">Ердәулет Низамадин</div>
+      <button class="btn ghost small" id="logoutBtn" type="button">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <h1>🤖 EN ChatBot — “шоу” нұсқа</h1>
+      <p class="muted">Көп сұраққа жауап • quick buttons • history (JSON) • export</p>
+    </header>
+
+    <section class="grid2">
+      <div class="card watermark">
+        <h2>Диалог</h2>
+
+        <div class="chatbox" id="chatBox" aria-live="polite"></div>
+
+        <div class="chips" id="chips"></div>
+
+        <div class="row">
+          <input class="input" id="userInput" placeholder="Жаз: сәлем / көмек / корзина / скидка / cpu деген не? ..." />
+          <button class="btn" id="sendBtn" type="button">Жіберу</button>
+        </div>
+
+        <div class="row">
+          <button class="btn ghost" id="clearChat" type="button">🧹 Тазарту</button>
+          <button class="btn ghost" id="exportChat" type="button">⬇️ Export JSON</button>
+          <span class="pill">Хабар: <span id="msgCount">0</span></span>
+        </div>
+
+        <div class="note tiny" id="botHint">
+          Командалар: <b>көмек</b>, <b>меню</b>, <b>товарлар</b>, <b>корзина</b>, <b>скидка</b>, <b>монета</b>, <b>quiz</b>, <b>download</b>, <b>snake</b>, <b>coin click</b>, <b>cpu/ram/ssd</b>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- сенің проектің -->
+  <script src="app.js"></script>
+  <!-- чат бот -->
+  <script src="chat.js"></script>
+
+  <!-- chat үшін кішкентай стиль (style.css-ке қоспай-ақ қойдық) -->
+  <style>
+    .chatbox{
+      height: 420px;
+      overflow:auto;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      background: rgba(0,0,0,.10);
+    }
+    .bubble{
+      max-width: 78%;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      margin:8px 0;
+      line-height:1.35;
+      font-weight:800;
+    }
+    .bubble.user{ margin-left:auto; background: rgba(43,124,255,.16); border-color: rgba(43,124,255,.30); }
+    .bubble.bot{ margin-right:auto; background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.25); }
+    .meta{ font-size:12px; opacity:.75; margin-top:6px; font-weight:700; }
+    .chips{ margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; }
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: var(--card);
+      cursor:pointer;
+      font-weight:900;
+      font-size:12px;
+      user-select:none;
+    }
+    .chip:hover{ transform: translateY(-1px); box-shadow: var(--shadow); }
+  </style>
+</body>
+</html>

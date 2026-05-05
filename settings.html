@@ -1,0 +1,23 @@
+<div class="glass-card">
+    <h2>Профильді өңдеу</h2>
+    <div class="input-group">
+        <label>Есіміңіз:</label>
+        <input type="text" id="userNameInput" placeholder="Есіміңізді жазыңыз...">
+    </div>
+    <div class="input-group">
+        <label>Позицияңыз:</label>
+        <input type="text" id="userPosInput" placeholder="Мысалы: Нападающий">
+    </div>
+    <button onclick="saveProfile()" class="btn-main">Сақтау</button>
+</div>
+
+<script>
+    function saveProfile() {
+        const name = document.getElementById('userNameInput').value;
+        const pos = document.getElementById('userPosInput').value;
+        if(name) localStorage.setItem('userName', name);
+        if(pos) localStorage.setItem('userPosition', pos);
+        alert("Сақталды!");
+        location.reload();
+    }
+</script>
